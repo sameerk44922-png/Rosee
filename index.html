@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Suku ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff5f6d,#ffc371);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* intro */
+.intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.intro button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4e88;
+font-weight:bold;
+}
+
+/* main */
+.main{
+display:none;
+padding:20px;
+}
+
+.message{
+max-width:500px;
+margin:10px auto;
+line-height:1.6;
+}
+
+/* gallery */
+.gallery{
+margin-top:15px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+/* love button */
+.love-btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4e88;
+font-weight:bold;
+}
+
+/* game */
+.game{
+display:none;
+margin-top:20px;
+}
+
+.game-area{
+position:relative;
+height:300px;
+border:2px dashed white;
+border-radius:10px;
+margin-top:10px;
+overflow:hidden;
+}
+
+.tap-heart{
+position:absolute;
+font-size:25px;
+cursor:pointer;
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+animation:up linear infinite;
+}
+@keyframes up{
+to{transform:translateY(-120vh);}
+}
+
+.footer{
+margin:25px 0;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro">
+<h1>🌹 Happy Rose Day 🌹</h1>
+<h2>For Suku (Ammy) ❤️</h2>
+<button onclick="openSite()">Tap to open</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h2>My Love ❤️</h2>
+
+<div class="message">
+You are my favorite place, my safest feeling, my forever ❤️
+</div>
+
+<!-- PHOTOS -->
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+<img src="photo7.jpg">
+</div>
+
+<button class="love-btn" onclick="love()">Will you forever be mine? 💍</button>
+
+<br><br>
+
+<button class="love-btn" onclick="startGame()">Play Love Game 🎮</button>
+
+<!-- GAME -->
+<div class="game" id="game">
+<h3>Catch 10 hearts to unlock a surprise ❤️</h3>
+<p>Score: <span id="score">0</span></p>
+
+<div class="game-area" id="gameArea"></div>
+</div>
+
+<div class="footer">— Yours, Sameer ❤️</div>
+
+</div>
+
+<script>
+function openSite(){
+document.querySelector(".intro").style.display="none";
+document.querySelector(".main").style.display="block";
+}
+
+function love(){
+alert("I promise to love you forever ❤️");
+}
+
+/* floating hearts */
+function makeHeart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+15)+"px";
+h.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(makeHeart,300);
+
+/* GAME */
+let score = 0;
+
+function startGame(){
+document.getElementById("game").style.display="block";
+}
+
+function spawnHeart(){
+const area = document.getElementById("gameArea");
+const heart = document.createElement("div");
+heart.className = "tap-heart";
+heart.innerHTML = "❤️";
+heart.style.left = Math.random()*90 + "%";
+heart.style.top = Math.random()*80 + "%";
+
+heart.onclick = function(){
+score++;
+document.getElementById("score").innerText = score;
+heart.remove();
+
+if(score >= 10){
+alert("You caught my heart ❤️ Forever yours!");
+}
+};
+
+area.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+}
+
+setInterval(spawnHeart,800);
+</script>
+
+</body>
+</html>
